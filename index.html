@@ -36,14 +36,29 @@
         href="assets/images/webclip.svg"
         rel="apple-touch-icon">
     <style>
-        .hero-title-changing-words-wrapper { overflow: visible; }
-        .hero-title-changeing-word { overflow: visible; }
-        .hero-title-changeing-word._01 { animation: heroWordCycle 4s ease-in-out infinite; }
+        /* Stack both words in the same grid cell so neither pushes layout */
+        .hero-title-changing-words-wrapper {
+            display: inline-grid !important;
+            overflow: visible !important;
+            height: auto !important;
+        }
+        .hero-title-changeing-word {
+            grid-area: 1 / 1 !important;
+            overflow: hidden !important;
+        }
+        .hero-title-changeing-word._01 { animation: heroWordCycle 4s ease-in-out infinite; opacity: 0; }
         .hero-title-changeing-word._02 { animation: heroWordCycle 4s 2s ease-in-out infinite; opacity: 0; }
         @keyframes heroWordCycle {
             0%, 5%   { opacity: 0; }
             15%, 45% { opacity: 1; }
             55%, 100% { opacity: 0; }
+        }
+        /* Extend the hero bg wrapper 25% above its container so the parallax
+           (yPercent: 0→20) can shift it down without ever revealing a gap at
+           the top. The parent's overflow:hidden clips the extension invisibly. */
+        .hero-bg-image-wrapper {
+            top: -25% !important;
+            bottom: 0% !important;
         }
     </style>
 </head>
@@ -584,10 +599,11 @@
                     <div class="nav-menu-button w-nav-button" style="-webkit-user-select: text;" aria-label="menu"
                         role="button" tabindex="0" aria-controls="w-nav-overlay-0" aria-haspopup="menu"
                         aria-expanded="false">
-                        <div class="nav-menu-button-inner"><img loading="lazy"
-                                src="assets/images/nav-menu-icon.svg"
-                                alt="add icon" class="nav-menu-icon"
-                                style="transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
+                        <div class="nav-menu-button-inner">
+                          <div class="hamburger-icon">
+                            <span></span>
+                            <span></span>
+                          </div>
                         </div>
                     </div>
                 </div>

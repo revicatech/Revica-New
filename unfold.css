@@ -1556,6 +1556,9 @@ figure { margin-bottom: 10px; }
 
 .navbar { background-color: var(--backgorund-colors--bg-color-01); position: fixed; inset: 0% 0% auto; }
 
+/* Hamburger icon base — hidden on desktop, shown via media query */
+.hamburger-icon { display: none; }
+
 .nav-link { color: var(--text-colors--text-color-02); height: 30px; transition: color 0.5s ease-in-out; overflow: hidden; }
 
 .nav-link:hover { color: var(--backgorund-colors--brand-color); }
@@ -1903,25 +1906,140 @@ figure { margin-bottom: 10px; }
   .counter-number-block { height: 40px; }
   .templates-content-wrapper { padding: var(--_spacing---paddings--padding-5xl) var(--_spacing---paddings--padding-3xl); }
 
-/* Mobile navbar responsive enhancements */
+/* Keyframe defined outside any @media so it's always resolvable */
+@keyframes mobileMenuIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mobile Navbar Redesign ─────────────────────────────────────── */
 @media screen and (max-width: 991px) {
-  .nav-menu-button { display: block !important; }
+
+  /* Show the hamburger button */
+  .nav-menu-button { display: flex !important; z-index: 1001; }
+
+  /* Hamburger icon — two bars that morph into an X */
+  .hamburger-icon {
+    display: block;
+    position: relative;
+    width: 22px;
+    height: 14px;
+  }
+  .hamburger-icon span {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--text-colors--text-color-02);
+    border-radius: 2px;
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+                top 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+                background 0.2s ease;
+  }
+  .hamburger-icon span:first-child { top: 0; }
+  .hamburger-icon span:last-child  { top: 12px; }
+
+  /* X state — bars stay dark since the hamburger floats on the cream navbar bar */
+  .nav-menu-button.w--open { background-color: var(--backgorund-colors--bg-color-04) !important; }
+  .nav-menu-button.w--open .hamburger-icon span { background: var(--text-colors--text-color-02); }
+  .nav-menu-button.w--open .hamburger-icon span:first-child { top: 6px; transform: rotate(45deg); }
+  .nav-menu-button.w--open .hamburger-icon span:last-child  { top: 6px; transform: rotate(-45deg); }
+
+  /* Hidden state */
   .w-nav[data-collapse="medium"] .w-nav-menu { display: none !important; }
-  .w-nav[data-collapse="medium"] .w-nav-menu.w--open { display: block !important; position: absolute; top: 100%; left: 0; right: 0; background-color: rgba(10, 10, 10, 0.95); z-index: 999; }
-  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-menu-block-inner { background-color: transparent; padding: 20px; }
-  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link-wrapper { width: 100%; }
-  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link { width: 100%; box-sizing: border-box; padding: 12px 16px; }
-  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link:hover { background-color: rgba(255, 255, 255, 0.08); }
-  .w-nav-overlay.show { display: block !important; position: fixed; inset: 0; z-index: 950; background: rgba(0, 0, 0, 0.5); }
-  .nav-menu-button { z-index: 1000; }
-  .nav-menu-button.w--open .nav-menu-icon { transform: rotate(90deg); transition: transform 0.25s ease; }
-  .w-nav[data-collapse="medium"] .nav-menu-block { position: fixed; top: 70px; right: 20px; left: 20px; border-radius: 14px; padding: 0; }
+
+  /* Open: panel that slides in beneath the navbar bar.
+     NOTE: .nav-menu-block and .w-nav-menu are the SAME element, so all
+     container overrides must live on this selector directly — NOT on a
+     ".w-nav-menu.w--open .nav-menu-block" child selector (there is none). */
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed !important;
+    /* Start below the navbar bar so the logo stays visible */
+    top: 82px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    /* Kill the 80px top padding Webflow's medium breakpoint injects */
+    padding: 0 !important;
+    opacity: 1 !important;
+    z-index: 1000;
+    background: #0d0d0d;
+    animation: mobileMenuIn 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    overflow-y: auto;
+  }
+
+  /* .nav-menu-block-inner — reset Webflow's dark card styles */
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-menu-block-inner {
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Link container — generous padding, no extra top offset needed */
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link-wrapper {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: 40px 32px 48px !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Stack the two nav-links-col groups */
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-links-col {
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  /* Hide utility pages — irrelevant on mobile */
+  .nav-utility-page-link-block { display: none !important; }
+
+  /* Large, full-width links */
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link {
+    color: #ffffff !important;
+    font-size: clamp(28px, 8vw, 52px);
+    font-weight: 500;
+    line-height: 1.15;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    padding: 14px 0;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: block;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link:hover {
+    color: #ffffff !important;
+    background: transparent !important;
+    opacity: 0.55;
+  }
+
+  /* Show only the first nav-link-text (the second is the hover-animation duplicate) */
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link-text { overflow: visible !important; height: auto !important; }
+  .w-nav[data-collapse="medium"] .w-nav-menu.w--open .nav-link-text + .nav-link-text { display: none !important; }
+
+  /* Suppress the backdrop overlay — we use full-screen instead */
+  .w-nav-overlay { display: none !important; }
 }
 
 @media screen and (max-width: 767px) {
   .w-nav[data-collapse="small"] .w-nav-menu { display: none !important; }
-  .w-nav[data-collapse="small"] .w-nav-menu.w--open { display: block !important; }
-  .w-nav[data-collapse="small"] .nav-menu-button { display: block !important; }
+  .w-nav[data-collapse="small"] .w-nav-menu.w--open { display: flex !important; }
+  .w-nav[data-collapse="small"] .nav-menu-button { display: flex !important; }
 }
   .hero-bottom-progress-bar-bg { width: 100px; height: 5px; }
 }

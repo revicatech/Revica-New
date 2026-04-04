@@ -98,8 +98,23 @@
 
   /* ─────────────────────────────────────────────────────────────────────────
    * SMOOTH SCROLL
+   * NOTE: CSS scroll-behavior:smooth conflicts with GSAP ScrollTrigger scrub
+   * (reported scroll position lags behind the visual position, causing the
+   * hero parallax to be in the wrong state on scroll-back). Nav anchor clicks
+   * are handled below with gsap.to() instead.
    * ───────────────────────────────────────────────────────────────────────── */
-  document.documentElement.style.scrollBehavior = "smooth";
+  // document.documentElement.style.scrollBehavior = "smooth"; // removed — breaks ScrollTrigger scrub
+
+  // Smooth-scroll anchor links via plain JS so ScrollTrigger stays in sync
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener("click", function (e) {
+      var id = this.getAttribute("href").slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
   /* ─────────────────────────────────────────────────────────────────────────
    * CUSTOM CURSOR
@@ -791,6 +806,13 @@
       el.dataset.ufAnimated = "1";
       fadeUp(el, { y: 36, duration: 0.65, start: "top 88%" });
     }
+  });
+
+  // Refresh all ScrollTrigger positions after fonts/images finish loading so
+  // the hero parallax trigger is calculated against the final layout, not
+  // the partially-rendered layout present when the script first runs.
+  window.addEventListener("load", function () {
+    ScrollTrigger.refresh();
   });
 
 })();
