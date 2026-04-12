@@ -178,7 +178,14 @@
     gsap.fromTo(
       navbar,
       { yPercent: -100, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.1 }
+      {
+        yPercent: 0, opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.1,
+        onComplete: function () {
+          // Clear the inline transform so .navbar no longer acts as a containing
+          // block for position:fixed children (the mobile nav menu).
+          gsap.set(navbar, { clearProps: "transform,will-change" });
+        }
+      }
     );
   }
 

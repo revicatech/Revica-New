@@ -300,7 +300,7 @@
                                                     e</div>
                                             </div>
                                         </div>
-                                    </a><a href="#contact"
+                                    </a><a href="contact.html"
                                         class="nav-link w-inline-block" aria-label="Contact">
                                         <div class="nav-link-text">
                                             <div class="gsap_split_word gsap_split_word1" aria-hidden="true"
@@ -4381,39 +4381,70 @@
 
     <!-- Responsive mobile navbar toggle fallback -->
     <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        var navbar = document.querySelector('.navbar.w-nav');
-        if (!navbar) return;
+      (function () {
+        // Props that need !important to beat the stylesheet's `display:none !important`
+        var OPEN_PROPS = [
+          ['display',         'flex'],
+          ['flex-direction',  'column'],
+          ['position',        'fixed'],
+          ['top',             '82px'],
+          ['left',            '0'],
+          ['right',           '0'],
+          ['bottom',          '0'],
+          ['padding',         '0'],
+          ['margin',          '0'],
+          ['z-index',         '1000'],
+          ['background',      '#0d0d0d'],
+          ['overflow-y',      'auto'],
+          ['opacity',         '1'],
+          ['width',           '100%'],
+          ['box-sizing',      'border-box'],
+        ];
 
-        var button = navbar.querySelector('.nav-menu-button');
-        var menu = navbar.querySelector('.nav-menu-block.w-nav-menu');
-        var overlay = navbar.querySelector('.w-nav-overlay');
+        function init() {
+          var navbar = document.querySelector('.navbar.w-nav');
+          if (!navbar) return;
 
-        function closeMenu() {
-          if (menu) menu.classList.remove('w--open');
-          if (button) button.classList.remove('w--open');
-          if (overlay) overlay.classList.remove('show');
-          if (button) button.setAttribute('aria-expanded', 'false');
-        }
+          var button = document.querySelector('.nav-menu-button');
+          var menu   = document.querySelector('.nav-menu-block.w-nav-menu');
 
-        function openMenu() {
-          if (menu) menu.classList.add('w--open');
-          if (button) button.classList.add('w--open');
-          if (overlay) overlay.classList.add('show');
-          if (button) button.setAttribute('aria-expanded', 'true');
-        }
+          if (!button || !menu) return;
 
-        function toggleMenu() {
-          if (menu && menu.classList.contains('w--open')) {
-            closeMenu();
-          } else {
-            openMenu();
+          var isOpen = false;
+
+          function openMenu() {
+            isOpen = true;
+            // GSAP's navbar slide-in sets an inline transform on .navbar, which
+            // makes it a containing block for position:fixed children — the menu
+            // ends up 0-height. Clear it before opening.
+            navbar.style.setProperty('transform', 'none', 'important');
+            navbar.style.setProperty('will-change', 'auto', 'important');
+            // Use setProperty with 'important' so we beat `display:none !important`
+            OPEN_PROPS.forEach(function (p) {
+              menu.style.setProperty(p[0], p[1], 'important');
+            });
+            button.classList.add('w--open');
+            button.setAttribute('aria-expanded', 'true');
           }
-        }
 
-        if (button) {
+          function closeMenu() {
+            isOpen = false;
+            navbar.style.removeProperty('transform');
+            navbar.style.removeProperty('will-change');
+            OPEN_PROPS.forEach(function (p) {
+              menu.style.removeProperty(p[0]);
+            });
+            button.classList.remove('w--open');
+            button.setAttribute('aria-expanded', 'false');
+          }
+
+          function toggleMenu() {
+            isOpen ? closeMenu() : openMenu();
+          }
+
           button.addEventListener('click', function (e) {
             e.preventDefault();
+            e.stopPropagation();
             toggleMenu();
           });
 
@@ -4423,23 +4454,26 @@
               toggleMenu();
             }
           });
-        }
 
-        if (overlay) {
-          overlay.addEventListener('click', function () {
-            closeMenu();
+          // Close on nav-link click (mobile UX)
+          document.querySelectorAll('.nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+              if (window.innerWidth <= 991) closeMenu();
+            });
+          });
+
+          // Close on outside click
+          document.addEventListener('click', function (e) {
+            if (isOpen && !navbar.contains(e.target)) closeMenu();
           });
         }
 
-        // Close menu when a nav link is selected (mobile UX)
-        navbar.querySelectorAll('.nav-link').forEach(function (link) {
-          link.addEventListener('click', function () {
-            if (window.innerWidth <= 991) {
-              closeMenu();
-            }
-          });
-        });
-      });
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
+        }
+      })();
     </script>
 
     <!-- Works section: override Webflow stacking + stagger animation -->

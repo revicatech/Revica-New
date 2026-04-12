@@ -112,9 +112,9 @@ td, th { padding: 0px; }
 
 * { box-sizing: border-box; }
 
-html { height: 100%; }
+html { height: 100%; overflow-x: hidden; }
 
-body { color: rgb(51, 51, 51); background-color: rgb(255, 255, 255); min-height: 100%; margin: 0px; font-family: Arial, sans-serif; font-size: 14px; line-height: 20px; }
+body { color: rgb(51, 51, 51); background-color: rgb(255, 255, 255); min-height: 100%; margin: 0px; font-family: Arial, sans-serif; font-size: 14px; line-height: 20px; overflow-x: hidden; }
 
 img { vertical-align: middle; max-width: 100%; display: inline-block; }
 
@@ -1006,7 +1006,7 @@ figure { margin-bottom: 10px; }
 
 .cta-content-wrapper { background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url("assets/images/cta-bg-image.webp"); background-position: 0px 0px, 50% center; background-size: auto, cover; justify-content: flex-start; align-items: flex-end; height: 100%; display: flex; }
 
-.cta-marquee-block { margin-bottom: var(--_spacing---margin--margin-3xl); column-gap: var(--_spacing---spacing--spacing-xl); flex: 0 0 auto; display: flex; }
+.cta-marquee-block { margin-bottom: var(--_spacing---margin--margin-3xl); column-gap: var(--_spacing---spacing--spacing-xl); flex: 0 0 auto; display: flex; overflow: hidden; }
 
 .cta-marquee-wrapper { column-gap: var(--_spacing---spacing--spacing-xl); flex: 0 0 auto; justify-content: flex-start; align-items: center; display: flex; }
 
