@@ -21,8 +21,8 @@ export const metadata: Metadata = {
       "Revica is a high-end global digital agency specialising in web development, mobile applications, AI systems, and UI/UX design. We build powerful digital solutions for ambitious brands worldwide.",
   },
   icons: {
-    icon: "/assets/images/favicon.svg",
-    apple: "/assets/images/webclip.svg",
+    icon: "/assets/images/R-logo.png",
+    apple: "/assets/images/R-logo.png",
   },
 };
 
