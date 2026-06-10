@@ -6,11 +6,11 @@ import CtaMarquee from "@/components/sections/CtaMarquee";
 import Footer from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
-  title: "Contact — Revica | Global Digital Agency",
+  title: "Contact — Revica | AI Agents & Digital Products",
   description:
     "Get in touch with Revica. Tell us about your project and we'll get back to you within one business day.",
   openGraph: {
-    title: "Contact — Revica | Global Digital Agency",
+    title: "Contact — Revica | AI Agents & Digital Products",
     description:
       "Get in touch with Revica. Tell us about your project and we'll get back to you within one business day.",
     images: ["/assets/images/og-preview.png"],

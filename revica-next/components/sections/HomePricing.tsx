@@ -35,27 +35,15 @@ export default function HomePricing() {
                                     <div className="caption"><img loading="lazy"
                                             src="assets/images/caption-icon.svg"
                                             alt="Caption Icon" className="caption-icon uf-spin" />
-                                        <div className="paragraph-p2">Pricing Plans</div>
+                                        <div className="paragraph-p2">Pricing</div>
                                     </div>
                                     <div className="home-pricing-title-block section-title-animation"
-                                        aria-label="Simple, Transparent Pricing">
+                                        aria-label="Pick a starting point. We'll scope the rest.">
                                         <h2>
-                                            <SplitLetters text="Simple, Transparent" /> <span className="italic-text">
-                                                <SplitLetters text="Pricing" />
+                                            <SplitLetters text="Pick a starting point." /> <span className="italic-text">
+                                                <SplitLetters text="We'll scope the rest." />
                                             </span>
                                         </h2>
-                                    </div>
-                                    <div className="price-switch-button-block">
-                                        <div data-w-id="dbe46e99-e91d-8d7c-8fac-38470c66c342"
-                                            style={{color: 'rgb(7, 7, 7)', backgroundColor: 'rgb(255, 254, 245)'}}
-                                            className="price-plan-monthly-text">
-                                            <div>Monthly</div>
-                                        </div>
-                                        <div data-w-id="dbe46e99-e91d-8d7c-8fac-38470c66c345"
-                                            style={{color: 'rgb(255, 255, 255)', backgroundColor: 'rgb(7, 7, 7)'}}
-                                            className="price-plan-yearly-text">
-                                            <div>Yearly</div>
-                                        </div>
                                     </div>
                                 </div>
                                 <div className="pricing-cards-block">
@@ -63,69 +51,59 @@ export default function HomePricing() {
                                         <div className="pricing-card-top-block">
                                             <div className="pricing-card-title-block">
                                                 <div className="pricing-card-title">
-                                                    <h3>Agency</h3>
+                                                    <h3>Agent Sprint</h3>
                                                 </div>
                                                 <div className="pricing-card-price-block">
-                                                    <div style={{display: 'none'}}
-                                                        className="pricing-card-monthly-price italic-text">$2,900.00</div>
-                                                    <div style={{display: 'block'}}
-                                                        className="pricing-card-yearly-price italic-text">$3,900.00</div>
-                                                    <div style={{display: 'none'}} className="pricing-card-price-label monthly">
-                                                        <span className="brand-color">/ </span>Monthly</div>
-                                                    <div style={{display: 'block'}} className="pricing-card-price-label yearly">
-                                                        <span className="brand-color">/ </span>Yearly</div>
+                                                    <div className="pricing-card-yearly-price italic-text">From $4,800</div>
+                                                    <div className="pricing-card-price-label yearly">
+                                                        <span className="brand-color">/ </span>one-time</div>
                                                 </div>
                                             </div>
                                             <div className="pricing-card-description-block">
-                                                <div>A dedicated digital team delivering high-performance web, mobile, and AI solutions scaled to your growth stage.</div>
+                                                <div>One agent, one workflow, shipped in three weeks. The fastest way to put AI to work on a specific problem.</div>
                                             </div>
                                         </div>
                                         <div className="pricing-card-list-block">
                                             <div className="pricing-card-list-title-block">
-                                                <div className="pricing-card-list-title">What Service Included?</div>
+                                                <div className="pricing-card-list-title">What's included</div>
                                             </div>
                                             <div className="pricing-card-list-item-wrapper">
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>Custom web application or platform build.</div>
+                                                    <div>One focused agent — qualify, follow up, or route.</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>Mobile app (iOS &amp; Android).</div>
+                                                    <div>Integration with one platform (CRM, inbox, or Slack).</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>AI integration or automation pipeline.</div>
+                                                    <div>Prompt engineering and testing on real data.</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>UI/UX design system &amp; prototypes.</div>
+                                                    <div>Workflow map and handoff documentation.</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>Quarterly technical strategy review.</div>
-                                                </div>
-                                                <div className="pricing-card-list-item"><img
-                                                        src="assets/images/pricing-checkmark-icon.svg"
-                                                        loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>30-day post-launch support.</div>
+                                                    <div>30-day support window post-launch.</div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="pricing-card-cta-block"><a
-                                                href="#"
+                                                href="/contact"
                                                 className="button-primary w-inline-block">
                                                 <div className="button-text-wrapper">
-                                                    <div button-text="" className="button-text" aria-label="Get Started Now">
-                                                        <SplitLetters text="Get Started Now" />
+                                                    <div className="button-text" aria-label="Start a Sprint">
+                                                        <SplitLetters text="Start a Sprint" />
                                                     </div>
-                                                    <div button-text="" className="button-text" aria-label="Get Started Now">
-                                                        <SplitLetters text="Get Started Now" />
+                                                    <div className="button-text" aria-label="Start a Sprint">
+                                                        <SplitLetters text="Start a Sprint" />
                                                     </div>
                                                 </div>
                                                 <ButtonWithIcon src="/assets/images/arrow-white.svg" alt="Arrow right" />
@@ -135,69 +113,59 @@ export default function HomePricing() {
                                         <div className="pricing-card-top-block">
                                             <div className="pricing-card-title-block">
                                                 <div className="pricing-card-title">
-                                                    <h3>Custom</h3>
+                                                    <h3>Full Pipeline</h3>
                                                 </div>
                                                 <div className="pricing-card-price-block">
-                                                    <div style={{display: 'none'}}
-                                                        className="pricing-card-monthly-price italic-text">$5,900.00</div>
-                                                    <div style={{display: 'block'}}
-                                                        className="pricing-card-yearly-price italic-text">$7,900.00</div>
-                                                    <div style={{display: 'none'}} className="pricing-card-price-label monthly">
-                                                        <span className="brand-color">/ </span>Monthly</div>
-                                                    <div style={{display: 'block'}} className="pricing-card-price-label yearly">
-                                                        <span className="brand-color">/ </span>Yearly</div>
+                                                    <div className="pricing-card-yearly-price italic-text">Custom</div>
+                                                    <div className="pricing-card-price-label yearly">
+                                                        <span className="brand-color">/ </span>scoped per build</div>
                                                 </div>
                                             </div>
                                             <div className="pricing-card-description-block">
-                                                <div>A dedicated digital team delivering high-performance web, mobile, and AI solutions scaled to your growth stage.</div>
+                                                <div>The complete qualify → package → hand-off → report stack, connected end-to-end across your existing systems.</div>
                                             </div>
                                         </div>
                                         <div className="pricing-card-list-block">
                                             <div className="pricing-card-list-title-block">
-                                                <div className="pricing-card-list-title">What Service Included?</div>
+                                                <div className="pricing-card-list-title">What's included</div>
                                             </div>
                                             <div className="pricing-card-list-item-wrapper">
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>Brand audit and competitive analysis.</div>
+                                                    <div>All four pipeline stages built and connected.</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>Visual identity evolution.</div>
+                                                    <div>Multi-platform integrations (CRM, inbox, Slack, and more).</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>Brand guardianship and design system.</div>
+                                                    <div>Custom memory, context management, and escalation logic.</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>UI/UX design system &amp; prototypes.</div>
+                                                    <div>Live monitoring and edge-case refinement post-launch.</div>
                                                 </div>
                                                 <div className="pricing-card-list-item"><img
                                                         src="assets/images/pricing-checkmark-icon.svg"
                                                         loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>Quarterly strategic review sessions.</div>
-                                                </div>
-                                                <div className="pricing-card-list-item"><img
-                                                        src="assets/images/pricing-checkmark-icon.svg"
-                                                        loading="lazy" alt="Checkmark icon" className="icon-20px" />
-                                                    <div>60-day optimization period.</div>
+                                                    <div>60-day optimization period with monthly reviews.</div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="pricing-card-cta-block"><a
-                                                href="#"
+                                                href="/contact"
                                                 className="button-secondary w-inline-block">
                                                 <div className="button-text-wrapper">
-                                                    <div className="button-text" aria-label="Get Started Now">
-                                                        <SplitLetters text="Get Started Now" />
+                                                    <div className="button-text" aria-label="Let's Scope It">
+                                                        <SplitLetters text="Let's Scope It" />
                                                     </div>
-                                                    <div className="button-text" aria-label="Get Started Now">
-                                                        <SplitLetters text="Get Started Now" />
+                                                    <div className="button-text" aria-label="Let's Scope It">
+                                                        <SplitLetters text="Let's Scope It" />
                                                     </div>
                                                 </div>
                                                 <ButtonWithIcon src="/assets/images/arrow-black.svg" alt="arrow right" />

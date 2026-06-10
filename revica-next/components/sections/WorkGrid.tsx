@@ -3,63 +3,12 @@
 import { useRef } from "react";
 import { SplitLetters, ButtonWithIcon } from "@/components/primitives";
 import { gsap, useGSAP } from "@/lib/gsap";
+import type { Project } from "@/lib/types";
 
-const FEATURED = [
-  {
-    number: "01",
-    image: "/assets/images/work-img-01.webp",
-    alt: "NexaFlow Platform – web platform mockup on a laptop",
-    title: "NexaFlow Platform",
-    category: "Web Platform",
-    year: "2024",
-  },
-  {
-    number: "02",
-    image: "/assets/images/work-img-02.webp",
-    alt: "PulseApp – mobile web app mockup",
-    title: "PulseApp Mobile",
-    category: "Web Development",
-    year: "2024",
-  },
-  {
-    number: "03",
-    image: "/assets/images/work-img-03.webp",
-    alt: "Orion AI Engine – dashboard mockup",
-    title: "Orion AI Engine",
-    category: "AI System",
-    year: "2023",
-  },
-];
-
-const MORE = [
-  {
-    image: "/assets/images/work-img-04.webp",
-    alt: "Vertex Dashboard brand identity",
-    title: "Vertex Dashboard",
-    category: "Visual Identity",
-  },
-  {
-    image: "/assets/images/work-img-05.webp",
-    alt: "Axiom Commerce app design",
-    title: "Axiom Commerce",
-    category: "App Design",
-  },
-  {
-    image: "/assets/images/work-trigger-01.webp",
-    alt: "Zenith Brand Studio UI/UX design",
-    title: "Zenith Brand Studio",
-    category: "UI/UX Design",
-  },
-  {
-    image: "/assets/images/work-trigger-02.webp",
-    alt: "Prism Digital brand identity project",
-    title: "Prism Digital",
-    category: "Brand Identity",
-  },
-];
-
-export default function WorkGrid() {
+export default function WorkGrid({ projects = [] }: { projects?: Project[] }) {
   const rootRef = useRef<HTMLElement>(null);
+  const FEATURED = projects.filter((p) => p.featured);
+  const MORE = projects.filter((p) => !p.featured);
 
   useGSAP(() => {
     const root = rootRef.current;
@@ -136,8 +85,8 @@ export default function WorkGrid() {
         {/* ── Featured works ── */}
         <div className="work-page-collection-list">
           {FEATURED.map((p) => (
-            <a key={p.number} href="#" className="work-page-card w-inline-block">
-              <div className="work-page-card-image-block" style={{ height: "clamp(280px, 52vw, 720px)" }}>
+            <a key={p._id} href={`/work/${p.slug}`} className="work-page-card w-inline-block">
+              <div className="work-page-card-image-block" style={{ height: "clamp(260px, 42vw, 560px)" }}>
                 <img
                   src={p.image}
                   alt={p.alt}
@@ -179,7 +128,7 @@ export default function WorkGrid() {
 
           <div className="more-work-collection-list">
             {MORE.map((p) => (
-              <a key={p.title} href="#" className="more-work-card w-inline-block">
+              <a key={p._id} href={`/work/${p.slug}`} className="more-work-card w-inline-block">
                 <div className="more-work-card-image-block" style={{ height: "clamp(200px, 32vw, 480px)" }}>
                   <img
                     src={p.image}

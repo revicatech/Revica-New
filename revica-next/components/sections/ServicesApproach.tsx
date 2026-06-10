@@ -63,7 +63,7 @@ export default function ServicesApproach() {
                           flexWrap: "wrap", gap: "2rem", marginBottom: "5rem" }}>
               <div>
                 <div className="caption" style={{ marginBottom: "2rem" }}>
-                  <img loading="lazy" src="/assets/images/caption-icon.svg" alt="Caption Icon"
+                  <img loading="lazy" src="/assets/images/caption-icon-lime.svg" alt="Caption Icon"
                     className="caption-icon uf-spin" />
                   <div className="paragraph-p2" style={{ color: "#fffef5" }}>How We Work</div>
                 </div>

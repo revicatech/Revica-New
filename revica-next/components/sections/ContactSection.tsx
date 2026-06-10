@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ButtonWithIcon } from "@/components/primitives";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { animateCaptions, animateButtonIcons } from "@/lib/sectionAnimations";
+import { createSubmission } from "@/lib/api";
 
 const maskStyle = { position: "relative" as const, display: "block" as const, overflow: "hidden" as const };
 const innerStyle = { position: "relative" as const, display: "block" as const };
@@ -39,6 +40,7 @@ export default function ContactSection() {
   const rootRef = useRef<HTMLElement>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useGSAP(() => {
     const root = rootRef.current;
@@ -76,14 +78,26 @@ export default function ContactSection() {
     }
   }, { scope: rootRef });
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    // Simulate async submit — replace with real API call as needed
-    setTimeout(() => {
-      setLoading(false);
+    setError(null);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    try {
+      await createSubmission({
+        name: data.get("name") as string,
+        email: data.get("email") as string,
+        company: (data.get("company") as string) || undefined,
+        service: (data.get("service") as string) || undefined,
+        message: data.get("message") as string,
+      });
       setSubmitted(true);
-    }, 900);
+    } catch (err) {
+      setError((err as Error).message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -297,6 +311,13 @@ export default function ContactSection() {
                       style={{ ...inputStyle, resize: "vertical", minHeight: "140px" }}
                     />
                   </div>
+
+                  {/* Error */}
+                  {error && (
+                    <div style={{ color: "#c0392b", fontSize: "0.88rem", marginBottom: "0.5rem" }}>
+                      {error}
+                    </div>
+                  )}
 
                   {/* Submit */}
                   <div style={{ paddingBottom: "4rem" }}>

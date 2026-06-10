@@ -4,8 +4,9 @@ import { useRef } from "react";
 import { SplitLetters, NavLink, FooterNavLink, ButtonWithIcon } from "@/components/primitives";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { animateCaptions, animateSectionTitles, animateTopBlock, animateButtonIcons, animateSpinners } from "@/lib/sectionAnimations";
+import type { Service } from "@/lib/types";
 
-export default function HomeServices() {
+export default function HomeServices({ services = [] }: { services?: Service[] }) {
   const rootRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
@@ -87,40 +88,36 @@ export default function HomeServices() {
                                 <div className="service-cards-block">
                                     <div className="service-collection-list-wrapper w-dyn-list">
                                         <div role="list" className="service-collection-list w-dyn-items">
-                                            <div role="listitem" className="service-collection-item w-dyn-item">
+                                            {services.map((svc) => (
+                                            <div key={svc._id} role="listitem" className="service-collection-item w-dyn-item">
                                                 <div className="service-card">
                                                     <div className="service-card-image-block"><img
-                                                            src="assets/images/service-img-01.webp"
-                                                            loading="lazy" alt="web development"
+                                                            src={svc.image}
+                                                            loading="lazy" alt={svc.alt || svc.title}
                                                             className="service-card-image"
                                                             style={{opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}
                                                             width="560" height="420" /></div>
                                                     <div className="service-card-content-block">
                                                         <div className="service-card-title-block section-title-animation"
-                                                            aria-label="AI Systems">
+                                                            aria-label={svc.title}>
                                                             <h2 className="heading-style-h3">
-                                                                <SplitLetters text="Brand & Identity" />
+                                                                <SplitLetters text={svc.title} />
                                                             </h2>
                                                         </div>
                                                         <div className="service-card-short-description-block">
-                                                            <div>Where business strategy meets creative expression.&nbsp;We
-                                                                craft logos, systems, and visual narratives that don't just
-                                                                you they embody your purpose.</div>
+                                                            <div>{svc.description}</div>
                                                         </div>
                                                         <div className="service-card-tags-block">
                                                             <div className="service-card-tag w-richtext">
                                                                 <ul role="list">
-                                                                    <li>React / Next.js</li>
-                                                                    <li>Node.js</li>
-                                                                    <li>Full-Stack</li>
-                                                                    <li>E-Commerce</li>
-                                                                    <li>CMS</li>
-                                                                    <li>API Integration</li>
+                                                                    {(svc.tags || []).map((tag) => (
+                                                                      <li key={tag}>{tag}</li>
+                                                                    ))}
                                                                 </ul>
                                                             </div>
                                                         </div>
                                                         <div className="service-card-cta-block"><a
-                                                                href="#"
+                                                                href={`/services#${svc.slug}`}
                                                                 className="button-secondary w-inline-block">
                                                                 <div className="button-text-wrapper">
                                                                     <div className="button-text"
@@ -137,157 +134,7 @@ export default function HomeServices() {
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div role="listitem" className="service-collection-item w-dyn-item">
-                                                <div className="service-card">
-                                                    <div className="service-card-image-block"><img
-                                                            src="assets/images/service-img-02.webp"
-                                                            loading="lazy" alt="ux ui design on two phone"
-                                                            className="service-card-image"
-                                                            style={{opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}
-                                                            width="560" height="420" /></div>
-                                                    <div className="service-card-content-block">
-                                                        <div className="service-card-title-block section-title-animation"
-                                                            aria-label="Mobile Applications">
-                                                            <h2 className="heading-style-h3">
-                                                                <SplitLetters text="UI/UX Design" />
-                                                            </h2>
-                                                        </div>
-                                                        <div className="service-card-short-description-block">
-                                                            <div>We believe a brand's digital presence should feel like
-                                                                an&nbsp;immersive extension of it's identity. Our process
-                                                                merges&nbsp;strategic&nbsp;with&nbsp;human cantered design.
-                                                            </div>
-                                                        </div>
-                                                        <div className="service-card-tags-block">
-                                                            <div className="service-card-tag w-richtext">
-                                                                <ul role="list">
-                                                                    <li>UI Design</li>
-                                                                    <li>Design System</li>
-                                                                    <li>Prototype</li>
-                                                                    <li>Wireframe</li>
-                                                                    <li>User Journey Map</li>
-                                                                    <li>UX Design</li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div className="service-card-cta-block"><a
-                                                                href="#"
-                                                                className="button-secondary w-inline-block">
-                                                                <div className="button-text-wrapper">
-                                                                    <div className="button-text"
-                                                                        aria-label="View Service Details">
-                                                                        <SplitLetters text="View Service Details" />
-                                                                    </div>
-                                                                    <div className="button-text"
-                                                                        aria-label="View Service Details">
-                                                                        <SplitLetters text="View Service Details" />
-                                                                    </div>
-                                                                </div>
-                                                                <ButtonWithIcon src="/assets/images/arrow-black.svg" alt="arrow right" />
-                                                            </a></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div role="listitem" className="service-collection-item w-dyn-item">
-                                                <div className="service-card">
-                                                    <div className="service-card-image-block"><img
-                                                            src="assets/images/service-img-03.webp"
-                                                            loading="lazy" alt="a laptop that showing web development"
-                                                            className="service-card-image"
-                                                            style={{opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}
-                                                            width="560" height="420" /></div>
-                                                    <div className="service-card-content-block">
-                                                        <div className="service-card-title-block section-title-animation"
-                                                            aria-label="AI Systems">
-                                                            <h2 className="heading-style-h3">
-                                                                <SplitLetters text="Web Development" />
-                                                            </h2>
-                                                        </div>
-                                                        <div className="service-card-short-description-block">
-                                                            <div>Our development transforms your brand visual identity and
-                                                                UX strategy into fast, functional, and flawlessly that
-                                                                perform executed.</div>
-                                                        </div>
-                                                        <div className="service-card-tags-block">
-                                                            <div className="service-card-tag w-richtext">
-                                                                <ul role="list">
-                                                                    <li>Website</li>
-                                                                    <li>Development</li>
-                                                                    <li>Coding</li>
-                                                                    <li>Optimized</li>
-                                                                    <li>Accessibility</li>
-                                                                    <li>Performance</li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div className="service-card-cta-block"><a
-                                                                href="#"
-                                                                className="button-secondary w-inline-block">
-                                                                <div className="button-text-wrapper">
-                                                                    <div className="button-text"
-                                                                        aria-label="View Service Details">
-                                                                        <SplitLetters text="View Service Details" />
-                                                                    </div>
-                                                                    <div className="button-text"
-                                                                        aria-label="View Service Details">
-                                                                        <SplitLetters text="View Service Details" />
-                                                                    </div>
-                                                                </div>
-                                                                <ButtonWithIcon src="/assets/images/arrow-black.svg" alt="arrow right" />
-                                                            </a></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div role="listitem" className="service-collection-item w-dyn-item">
-                                                <div className="service-card">
-                                                    <div className="service-card-image-block"><img
-                                                            src="assets/images/service-img-04.webp"
-                                                            loading="lazy" alt="mockup that shows content creation"
-                                                            className="service-card-image"
-                                                            style={{opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}
-                                                            width="560" height="420" /></div>
-                                                    <div className="service-card-content-block">
-                                                        <div className="service-card-title-block section-title-animation"
-                                                            aria-label="Mobile Applications">
-                                                            <h2 className="heading-style-h3">
-                                                                <SplitLetters text="Content Creation" />
-                                                            </h2>
-                                                        </div>
-                                                        <div className="service-card-short-description-block">
-                                                            <div>The strategic art developing purposeful, audience-focused
-                                                                material across digital and traditional mediums to educate,
-                                                                engage, and inspire action.</div>
-                                                        </div>
-                                                        <div className="service-card-tags-block">
-                                                            <div className="service-card-tag w-richtext">
-                                                                <ul role="list">
-                                                                    <li>Strategic</li>
-                                                                    <li>Audience</li>
-                                                                    <li>Brand</li>
-                                                                    <li>Optimized</li>
-                                                                    <li>Storytelling</li>
-                                                                    <li>Creativity</li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                        <div className="service-card-cta-block"><a
-                                                                href="#"
-                                                                className="button-secondary w-inline-block">
-                                                                <div className="button-text-wrapper">
-                                                                    <div className="button-text"
-                                                                        aria-label="View Service Details">
-                                                                        <SplitLetters text="View Service Details" />
-                                                                    </div>
-                                                                    <div className="button-text"
-                                                                        aria-label="View Service Details">
-                                                                        <SplitLetters text="View Service Details" />
-                                                                    </div>
-                                                                </div>
-                                                                <ButtonWithIcon src="/assets/images/arrow-black.svg" alt="arrow right" />
-                                                            </a></div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            ))}
                                         </div>
                                     </div>
                                 </div>

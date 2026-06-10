@@ -62,7 +62,7 @@ export default function WorkHero() {
       </div>
 
       {/* Content */}
-      <div className="container" style={{ position: "relative", zIndex: 2, paddingBottom: "6rem", paddingTop: "14rem" }}>
+      <div className="container page-vertical-padding" style={{ position: "relative", zIndex: 2, paddingBottom: "6rem", paddingTop: "14rem" }}>
         <div className="caption" style={{ marginBottom: "2rem", paddingTop: "3rem" }}>
           <img loading="lazy" src="/assets/images/caption-icon.svg" alt="Caption Icon" className="caption-icon uf-spin" />
           <div className="paragraph-p2" style={{ color: "#fffef5" }}>Portfolio</div>
@@ -79,8 +79,8 @@ export default function WorkHero() {
 
         <p className="work-hero-tagline paragraph-p1"
           style={{ maxWidth: "52ch", color: "rgba(255,254,245,0.8)", margin: 0 }}>
-          A showcase of the digital products, brand identities, and experiences we've
-          crafted for ambitious businesses around the world.
+          A showcase of the AI agents, web platforms, and digital products we've
+          built for ambitious businesses.
         </p>
       </div>
     </section>

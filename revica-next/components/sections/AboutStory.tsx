@@ -35,31 +35,6 @@ export default function AboutStory() {
         scrollTrigger: { trigger: paragraphs[0], start: "top 88%", toggleActions: "play none none none" },
       });
     }
-
-    // Stat cards stagger + counter slot machine
-    const statCards = root.querySelectorAll(".about-stat-card");
-    if (statCards.length) {
-      gsap.fromTo(statCards, { opacity: 0, y: 50 }, {
-        opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.14,
-        scrollTrigger: {
-          trigger: statCards[0].parentElement,
-          start: "top 85%",
-          toggleActions: "play none none none",
-          onEnter: () => {
-            root.querySelectorAll(".number-counter-block").forEach((block) => {
-              block.querySelectorAll(".counter-number-reverse-block").forEach((col) => {
-                const digits = col.querySelectorAll(".counter-number-text");
-                gsap.fromTo(col, { yPercent: 0 }, { yPercent: -((digits.length - 1) * 100), duration: 1.6, ease: "power4.out", delay: 0.3 });
-              });
-              block.querySelectorAll(".counter-number-block").forEach((col) => {
-                const digits = col.querySelectorAll(".counter-number-text");
-                gsap.fromTo(col, { yPercent: 0 }, { yPercent: -((digits.length - 1) * 100), duration: 1.6, ease: "power4.out", delay: 0.5 });
-              });
-            });
-          },
-        },
-      });
-    }
   }, { scope: rootRef });
 
   return (
@@ -91,168 +66,14 @@ export default function AboutStory() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", paddingTop: "4rem" }}>
               <p className="paragraph-p1 about-story-para">
-                Revica was founded with a singular conviction: that great digital products are not accidents — they are the result of deep thinking, rigorous execution, and an obsessive commitment to quality. We started as a small team of engineers and designers who believed the gap between vision and reality should be as small as possible.
+                Revica started with a frustration: AI everywhere, yet most businesses still run their most repetitive workflows by hand. The demos were impressive. The deployed systems were rare. We set out to close that gap — to build agents that don't just answer questions, but own a job.
               </p>
               <p className="paragraph-p1 about-story-para">
-                Over the years we've grown into a global, remote-first agency working across time zones with clients who demand more than deliverables — they demand results. From early-stage startups carving out their first digital presence to established enterprises reimagining how they serve their customers, we bring the same rigour to every engagement.
+                So we productized the work. Every agent we ship runs a defined pipeline — qualify the lead, package the conversation, hand off to the team, report the outcome — wired into the tools our clients already use. No research projects, no endless pilots. Scoped, built, deployed.
               </p>
               <p className="paragraph-p1 about-story-para">
-                Our work spans custom web platforms, native mobile applications, AI-powered systems, and refined UI/UX design. The thread that connects it all is an unwavering focus on the end user — and on building products that feel as good as they perform.
+                Around the agents, we build the rest: the web platforms they live in, the integrations they speak through, the interfaces that make them legible. We work remote-first, move like a focused studio, and hold everything we ship to a product team's standard.
               </p>
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div className="home-about-expertise-cards-block">
-            <div className="home-about-expertise-card about-stat-card">
-              <div>Projects Completed</div>
-              <div className="exprience-counter-box">
-                <div className="number-counter-block">
-                  <div className="counter-number-reverse-block">
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">7</div>
-                  </div>
-                  <div className="counter-number-block">
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">2</div>
-                  </div>
-                  <div className="counter-number-reverse-block">
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">7</div>
-                  </div>
-                  <div className="counter-number-text">+</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="home-about-expertise-card about-stat-card">
-              <div>Client Satisfaction</div>
-              <div className="exprience-counter-box">
-                <div className="number-counter-block">
-                  <div className="counter-number-reverse-block">
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">7</div>
-                  </div>
-                  <div className="counter-number-block">
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">9</div>
-                  </div>
-                  <div className="counter-number-text">%</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="home-about-expertise-card about-stat-card">
-              <div>Years of Experience</div>
-              <div className="exprience-counter-box">
-                <div className="number-counter-block">
-                  <div className="counter-number-reverse-block">
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">7</div>
-                  </div>
-                  <div className="counter-number-block">
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">5</div>
-                  </div>
-                  <div className="counter-number-text">+</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="home-about-expertise-card about-stat-card">
-              <div>Countries Served</div>
-              <div className="exprience-counter-box">
-                <div className="number-counter-block">
-                  <div className="counter-number-reverse-block">
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">9</div>
-                    <div className="counter-number-text">2</div>
-                  </div>
-                  <div className="counter-number-block">
-                    <div className="counter-number-text">8</div>
-                    <div className="counter-number-text">1</div>
-                    <div className="counter-number-text">2</div>
-                    <div className="counter-number-text">3</div>
-                    <div className="counter-number-text">4</div>
-                    <div className="counter-number-text">5</div>
-                    <div className="counter-number-text">6</div>
-                    <div className="counter-number-text">7</div>
-                    <div className="counter-number-text">8</div>
-                  </div>
-                  <div className="counter-number-text">+</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

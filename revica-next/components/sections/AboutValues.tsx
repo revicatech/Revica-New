@@ -60,7 +60,7 @@ export default function AboutValues() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end",
                           flexWrap: "wrap", gap: "2rem", marginBottom: "4rem" }}>
               <div className="caption">
-                <img loading="lazy" src="/assets/images/caption-icon.svg" alt="Caption Icon"
+                <img loading="lazy" src="/assets/images/caption-icon-lime.svg" alt="Caption Icon"
                   className="caption-icon uf-spin" />
                 <div className="paragraph-p2" style={{ color: "#fffef5" }}>What We Stand For</div>
               </div>

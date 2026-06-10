@@ -85,7 +85,7 @@ export default function ContactHero() {
 
       {/* Content */}
       <div
-        className="container"
+        className="container page-vertical-padding"
         style={{ position: "relative", zIndex: 2, paddingBottom: "6rem", paddingTop: "14rem" }}
       >
         <div className="caption" style={{ marginBottom: "2rem" }}>

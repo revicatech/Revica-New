@@ -1,9 +1,12 @@
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import BlogHero from "@/components/sections/BlogHero";
 import BlogGrid from "@/components/sections/BlogGrid";
 import CtaMarquee from "@/components/sections/CtaMarquee";
 import Footer from "@/components/sections/Footer";
+import { getBlogPosts } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: "Blog — Revica | Insights & Articles",
@@ -18,13 +21,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const articles = await getBlogPosts();
   return (
     <div className="page-wrapper">
       <Navbar />
       <div className="main-wrapper">
         <BlogHero />
-        <BlogGrid />
+        <BlogGrid articles={articles} />
         <CtaMarquee />
       </div>
       <Footer />

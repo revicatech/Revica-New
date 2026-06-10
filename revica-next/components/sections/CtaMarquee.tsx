@@ -24,28 +24,28 @@ export default function CtaMarquee() {
                             className="cta-marquee-block w-inline-block">
                             <div className="cta-marquee-wrapper"
                 >
-                                <div className="cta-marquee-text">Let’s Start Project</div><img loading="lazy"
+                                <div className="cta-marquee-text">Let’s start a project</div><img loading="lazy"
                                     src="assets/images/cta-marquee-icon.svg"
                                     alt="Caption Icon" className="cta-marquee-icon caption-icon uf-spin"
                                      />
                             </div>
                             <div className="cta-marquee-wrapper"
                 >
-                                <div className="cta-marquee-text">Let’s Start Project</div><img loading="lazy"
+                                <div className="cta-marquee-text">Let’s start a project</div><img loading="lazy"
                                     src="assets/images/cta-marquee-icon.svg"
                                     alt="Caption Icon" className="cta-marquee-icon caption-icon uf-spin"
                                      />
                             </div>
                             <div className="cta-marquee-wrapper"
                 >
-                                <div className="cta-marquee-text">Let’s Start Project</div><img loading="lazy"
+                                <div className="cta-marquee-text">Let’s start a project</div><img loading="lazy"
                                     src="assets/images/cta-marquee-icon.svg"
                                     alt="Caption Icon" className="cta-marquee-icon caption-icon uf-spin"
                                      />
                             </div>
                             <div className="cta-marquee-wrapper"
                 >
-                                <div className="cta-marquee-text">Let’s Start Project</div><img loading="lazy"
+                                <div className="cta-marquee-text">Let’s start a project</div><img loading="lazy"
                                     src="assets/images/cta-marquee-icon.svg"
                                     alt="Caption Icon" className="cta-marquee-icon caption-icon uf-spin"
                                      />

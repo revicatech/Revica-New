@@ -5,9 +5,11 @@ import { SplitLetters, ButtonWithIcon } from "@/components/primitives";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { animateCaptions, animateSectionTitles, animateTopBlock, animateButtonIcons, animateSpinners } from "@/lib/sectionAnimations";
 import WorkCard from "./WorkCard";
+import type { Project } from "@/lib/types";
 
-export default function HomeWork() {
+export default function HomeWork({ projects = [] }: { projects?: Project[] }) {
   const rootRef = useRef<HTMLElement>(null);
+  const items = projects.slice(0, 6);
 
   useGSAP(() => {
     const root = rootRef.current;
@@ -63,54 +65,18 @@ export default function HomeWork() {
         </div>
 
         <div className="home-work-cards-block">
-          <WorkCard
-            number="01"
-            image="assets/images/work-img-01.webp"
-            alt="mockup image on a laptop"
-            title="NexaFlow Platform"
-            category="Web Platform"
-            imagePosition="left"
-          />
-          <WorkCard
-            number="02"
-            image="assets/images/work-img-02.webp"
-            alt="mockup on a card"
-            title="PulseApp Mobile"
-            category="Web Development"
-            imagePosition="right"
-          />
-          <WorkCard
-            number="03"
-            image="assets/images/work-img-03.webp"
-            alt="mockup in a card"
-            title="Orion AI Engine"
-            category="AI System"
-            imagePosition="left"
-          />
-          <WorkCard
-            number="04"
-            image="assets/images/work-img-04.webp"
-            alt="image of a cover of a notebook"
-            title="Vertex Dashboard"
-            category="Visual Identity"
-            imagePosition="right"
-          />
-          <WorkCard
-            number="05"
-            image="assets/images/work-img-05.webp"
-            alt="mockup image of a phone"
-            title="Axiom Commerce"
-            category="App Design"
-            imagePosition="left"
-          />
-          <WorkCard
-            number="06"
-            image="assets/images/work-img-06.webp"
-            alt="mockup image of a dashboard"
-            title="Zenith Brand Studio"
-            category="UI/UX Design"
-            imagePosition="right"
-          />
+          {items.map((p, i) => (
+            <WorkCard
+              key={p._id}
+              number={p.number || String(i + 1).padStart(2, "0")}
+              image={p.image}
+              alt={p.alt || p.title}
+              title={p.title}
+              category={p.category}
+              href={`/work/${p.slug}`}
+              imagePosition={i % 2 === 0 ? "left" : "right"}
+            />
+          ))}
         </div>
 
         <div className="home-work-cta-block">

@@ -74,10 +74,10 @@ export default function Process() {
                                             <div className="paragraph-p2">Process</div>
                                         </div>
                                         <div className="process-title-block section-title-animation"
-                                            aria-label="Our Process is Clear, Focused &amp; Flexible">
+                                            aria-label="How We Build Agents That Actually Work">
                                             <h2>
-                                                <SplitLetters text="Our Process is Clear," /> <span className="italic-text">
-                                                    <SplitLetters text="Focused & Flexible" />
+                                                <SplitLetters text="How We Build Agents" /> <span className="italic-text">
+                                                    <SplitLetters text="That Actually Work" />
                                                 </span>
                                             </h2>
                                         </div>
@@ -99,12 +99,10 @@ export default function Process() {
                                                 </div>
                                                 <div className="process-content-block">
                                                     <div className="process-card-title-block">
-                                                        <h3 className="italic-text">Discovery</h3>
+                                                        <h3 className="italic-text">Map</h3>
                                                     </div>
                                                     <div className="process-card-description-block">
-                                                        <div>Deeply understand the client's world, audience, and market
-                                                            before any creative work begins. Document serving as the single
-                                                            source of truth for all creative work.</div>
+                                                        <div>We audit the workflow you want to automate — every input, decision point, and handoff. The output is a precise spec: what the agent owns, where it hands off, and how you know it's working.</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -122,12 +120,10 @@ export default function Process() {
                                                 </div>
                                                 <div className="process-content-block">
                                                     <div className="process-card-title-block">
-                                                        <h3 className="italic-text">Ideation</h3>
+                                                        <h3 className="italic-text">Engineer</h3>
                                                     </div>
                                                     <div className="process-card-description-block">
-                                                        <div>Ideation is where possibilities are born. We move beyond to
-                                                            theobvious through structured brainstorming, sketching, andrapid
-                                                            concept exploration uncover.</div>
+                                                        <div>We build the agent: model selection, prompt architecture, tool integrations, memory, and the pipeline connecting them. Every component is tested against real data before it ships.</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -145,12 +141,10 @@ export default function Process() {
                                                 </div>
                                                 <div className="process-content-block">
                                                     <div className="process-card-title-block">
-                                                        <h3 className="italic-text">Design</h3>
+                                                        <h3 className="italic-text">Deploy</h3>
                                                     </div>
                                                     <div className="process-card-description-block">
-                                                        <div>Designing and developing the website and key to the digital
-                                                            products. Translating the brand into physical spaces and in the
-                                                            experiences.<br /></div>
+                                                        <div>The agent goes live into your stack — CRM, inbox, Slack, whatever you run. We monitor the first interactions, refine the edge cases, and hand you a system that runs without you.</div>
                                                     </div>
                                                 </div>
                                             </div>

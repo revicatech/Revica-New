@@ -65,9 +65,9 @@ export default function AboutHero() {
       </div>
 
       {/* Content */}
-      <div className="container" style={{ position: "relative", zIndex: 2, paddingBottom: "6rem", paddingTop: "14rem" }}>
+      <div className="container page-vertical-padding" style={{ position: "relative", zIndex: 2, paddingBottom: "6rem", paddingTop: "14rem" }}>
         <div className="caption" style={{ marginBottom: "2rem", paddingTop: "3rem" }}>
-          <img loading="lazy" src="/assets/images/caption-icon.svg" alt="Caption Icon" className="caption-icon uf-spin" />
+          <img loading="lazy" src="/assets/images/caption-icon-lime.svg" alt="Caption Icon" className="caption-icon uf-spin" />
           <div className="paragraph-p2" style={{ color: "#fffef5" }}>Our Story</div>
         </div>
 
@@ -85,16 +85,17 @@ export default function AboutHero() {
                    flexWrap: "wrap", gap: "2rem" }}>
           <p className="paragraph-p1"
             style={{ maxWidth: "52ch", color: "rgba(255,254,245,0.8)", margin: 0 }}>
-            A global digital agency built on the belief that the right product, crafted with
-            precision and purpose, can transform how a business moves in the world.
+            We build AI agents that run real work — and the digital products around them.
+            Founded on a simple conviction: automation should ship like a product,
+            not sit in a slide deck.
           </p>
-          <a href="/about#team" className="button-primary w-inline-block">
+          <a href="/contact" className="button-primary w-inline-block">
             <div className="button-text-wrapper">
-              <div className="button-text" aria-label="Meet the Team">
-                <SplitLetters text="Meet the Team" />
+              <div className="button-text" aria-label="Start a Project">
+                <SplitLetters text="Start a Project" />
               </div>
-              <div className="button-text" aria-label="Meet the Team">
-                <SplitLetters text="Meet the Team" />
+              <div className="button-text" aria-label="Start a Project">
+                <SplitLetters text="Start a Project" />
               </div>
             </div>
             <ButtonWithIcon src="/assets/images/arrow-white.svg" alt="Arrow right" />

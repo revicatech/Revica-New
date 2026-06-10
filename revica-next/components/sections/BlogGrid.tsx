@@ -3,86 +3,30 @@
 import { useRef, useState, useEffect } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { animateSpinners } from "@/lib/sectionAnimations";
-
-const ARTICLES = [
-  {
-    id: 1,
-    image: "/assets/images/blog-img-01.webp",
-    alt: "Side profile of a man walking past blurred vibrant lights, conveying urban energy and dynamism.",
-    category: "Technology",
-    date: "January 2, 2025",
-    title: "How AI Is Reshaping Web Development in 2025",
-    excerpt:
-      "From co-pilots to full generative pipelines, artificial intelligence is rewriting how agencies and engineers ship products.",
-    readTime: "6 min read",
-  },
-  {
-    id: 2,
-    image: "/assets/images/blog-img-02.webp",
-    alt: "Red pizza box mockup on a white surface featuring bold modern typography.",
-    category: "Development",
-    date: "January 9, 2025",
-    title: "Building Mobile Apps That Create Iconic Brand Stories",
-    excerpt:
-      "The best mobile experiences don't just function — they communicate a brand's personality at every tap.",
-    readTime: "5 min read",
-  },
-  {
-    id: 3,
-    image: "/assets/images/blog-img-03.webp",
-    alt: "Abstract blurred image with an orange stripe — conveying anonymity and modern aesthetic.",
-    category: "AI & Design",
-    date: "January 7, 2025",
-    title: "UI/UX Principles That Drive Engagement & Retention",
-    excerpt:
-      "Good design reduces friction. Great design makes users forget there was ever friction to begin with.",
-    readTime: "7 min read",
-  },
-  {
-    id: 4,
-    image: "/assets/images/blog-img-01.webp",
-    alt: "Abstract urban motion blur representing speed and progress.",
-    category: "Design",
-    date: "February 3, 2025",
-    title: "The Future of Design Systems at Scale",
-    excerpt:
-      "Component libraries are table stakes. The next frontier is semantic design tokens and cross-platform consistency.",
-    readTime: "8 min read",
-  },
-  {
-    id: 5,
-    image: "/assets/images/blog-img-02.webp",
-    alt: "Minimalist product mockup with clean typographic layout.",
-    category: "Development",
-    date: "February 14, 2025",
-    title: "Why TypeScript Is Winning the Frontend Wars",
-    excerpt:
-      "Beyond autocomplete: how type safety is reshaping architecture decisions and team velocity in modern frontend projects.",
-    readTime: "5 min read",
-  },
-  {
-    id: 6,
-    image: "/assets/images/blog-img-03.webp",
-    alt: "Moody abstract portrait representing identity and strategy.",
-    category: "AI & Design",
-    date: "February 20, 2025",
-    title: "Crafting Brands That Last: A Strategic Guide",
-    excerpt:
-      "Strategy before aesthetics. Understanding how durable brand identities are built on research, not just taste.",
-    readTime: "9 min read",
-  },
-];
+import type { BlogPost } from "@/lib/types";
 
 const CATEGORIES = ["All", "Technology", "Development", "Design", "AI & Design"];
 
-export default function BlogGrid() {
+function formatDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  } catch {
+    return iso;
+  }
+}
+
+export default function BlogGrid({ articles = [] }: { articles?: BlogPost[] }) {
   const rootRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] = useState("All");
   const [mounted, setMounted] = useState(false);
 
   const visible = activeCategory === "All"
-    ? ARTICLES
-    : ARTICLES.filter((a) => a.category === activeCategory);
+    ? articles
+    : articles.filter((a) => a.category === activeCategory);
 
   // Fade the grid in on initial mount
   useEffect(() => { setMounted(true); }, []);
@@ -169,8 +113,8 @@ export default function BlogGrid() {
         >
           {visible.map((article) => (
             <a
-              key={article.id}
-              href="#"
+              key={article._id}
+              href={`/blog/${article.slug}`}
               aria-label={`Read: ${article.title}`}
               className="blog-page-card w-inline-block"
               style={{
@@ -210,7 +154,7 @@ export default function BlogGrid() {
                   className="blog-card-devider-block"
                   style={{ backgroundColor: "rgb(103,103,103)" }}
                 />
-                <div className="paragraph-p3">{article.date}</div>
+                <div className="paragraph-p3">{formatDate(article.date)}</div>
                 <div
                   className="blog-card-devider-block"
                   style={{ backgroundColor: "rgb(103,103,103)" }}

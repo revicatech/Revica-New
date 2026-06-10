@@ -99,17 +99,13 @@ export default function Navbar() {
                 <div className="nav-container">
                     <div className="nav-container-grid"><a id="w-node-_5767c0fc-4438-4013-8202-4448d1b06c47-d1b06c44"
                             href="#home" aria-current="page"
-                            className="nav-brand w-nav-brand w--current" aria-label="home"><img src="assets/images/REVICA_logo.png" style={{height: '50px', width: 'auto', objectFit: 'contain'}} alt="" /></a>
+                            className="nav-brand w-nav-brand w--current" aria-label="home"><img src="/assets/images/REVICA_logo.png" style={{height: '50px', width: 'auto', objectFit: 'contain'}} alt="" /></a>
                         <nav ref={menuRef} role="navigation" id="w-node-_5767c0fc-4438-4013-8202-4448d1b06c49-d1b06c44"
                             className={`nav-menu-block w-nav-menu${menuOpen ? " w--open" : ""}`}>
                             <div className="nav-menu-block-inner">
                                 <div className="nav-link-wrapper">
                                     <div className="nav-links-col"><NavLink href="/" label="Home" current /><NavLink href="/about" label="About" /><NavLink href="/services" label="Services" /></div>
                                     <div className="nav-links-col"><NavLink href="/work" label="Work" /><NavLink href="/blog" label="Blog" /><NavLink href="/contact" label="Contact" /></div>
-                                    <div className="nav-utility-page-link-block">
-                                        <div className="heading-style-h6">Utility pages</div>
-                                        <div className="nav-utility-page-link-wrapper"><NavLink href="#" label="Style Guide" className="utility-page" /><NavLink href="#" label="Licenses" className="utility-page" /><NavLink href="#" label="Changelog" className="utility-page" /></div>
-                                    </div>
                                 </div>
                             </div>
                         </nav>

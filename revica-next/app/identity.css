@@ -1,0 +1,260 @@
+/* ============================================================
+   Phase 2 — Premium + Technical identity layer
+   Loaded AFTER webflow-shared.css and globals.css so it overrides.
+   Accent: acid lime #CDFF00 (the --brand-color token).
+   Lime has almost no contrast as text on the cream base, so it is
+   used only as FILLS / MARKERS on light sections; thin text-marks
+   stay ink. On the dark sections (About values, Services approach)
+   lime is used directly as text and pops.
+   ============================================================ */
+
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* Lime text-selection */
+::selection { background: var(--backgorund-colors--brand-color); color: var(--text-colors--text-color-02); }
+
+/* Thin brand marks on light sections (wordmark dot, slashes) → ink so they stay crisp */
+.brand-color { color: var(--text-colors--text-color-02); }
+
+/* Technical caption labels: mono, uppercase, tracked */
+.caption .paragraph-p2 {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-colors--text-color-02);
+}
+
+/* ---- Hero (type-forward on cream) ---- */
+/* Original hero text was white over a photo; force ink now that the photo is gone */
+.hero-title-block,
+.hero-bottom-left-block,
+.hero-bottom-right-block { color: var(--text-colors--text-color-02); }
+
+/* Rotating word: the decode effect uses a single element, so it can live in
+   normal flow — no absolute stacking, no fixed-height clip box from the
+   template (200/120/65px), and therefore no possible overlap with the
+   description below. */
+.hero-title-changing-words-wrapper {
+  display: block;
+  height: auto;
+  overflow: visible;
+  padding-left: 20px;
+}
+.hero-title-changeing-word { white-space: nowrap; line-height: 1.05; }
+
+/* Breathing room between the headline block and the bottom row. */
+.hero-bottom-block { margin-top: clamp(32px, 5vh, 80px); }
+
+/* The template's global h1 token drops to 48px on mobile (≤767px) — fine for
+   subpage headings but makes the hero feel like body text. Override for hero only. */
+@media (max-width: 767px) {
+  .hero-title h1,
+  .hero-title-changeing-word {
+    font-size: clamp(64px, 18vw, 80px);
+    line-height: 1.05;
+  }
+}
+
+/* Lime hero CTA (black text + black arrow, so the lime fill reads) */
+.hero-cta-lime {
+  background-color: var(--backgorund-colors--brand-color);
+  border-color: var(--backgorund-colors--brand-color);
+}
+
+/* ---- Agent-flow diagram (hero, right column) ---- */
+.agent-flow { display: flex; flex-direction: column; width: 100%; max-width: 460px; }
+.agent-flow-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-colors--border-color-02);
+  align-items: start;
+}
+.agent-flow-step:last-child { border-bottom: 1px solid var(--border-colors--border-color-02); }
+.agent-flow-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-colors--text-color-02);
+  background: var(--backgorund-colors--brand-color);
+  border-radius: 4px;
+  padding: 3px 7px;
+  line-height: 1;
+}
+.agent-flow-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--text-colors--text-color-02);
+}
+.agent-flow-desc {
+  font-size: 14px;
+  color: var(--text-colors--text-color-03);
+  line-height: 1.45;
+}
+
+/* The "// THE AGENT FLOW" eyebrow */
+.hero-flow-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-colors--text-color-03);
+  margin-bottom: 20px;
+}
+
+/* ---- Terminal window (hero) ---- */
+.term {
+  width: 100%;
+  max-width: 480px;
+  background: #0c0c0d;
+  border: 1px solid rgba(205, 255, 0, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.7);
+  font-family: var(--font-mono);
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #151517;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.term-dots { display: inline-flex; gap: 6px; }
+.term-dots i { width: 10px; height: 10px; border-radius: 50%; background: #2c2c2e; display: block; }
+.term-dots i.lime { background: var(--backgorund-colors--brand-color); box-shadow: 0 0 8px rgba(205, 255, 0, 0.5); }
+.term-title { font-size: 11px; letter-spacing: 0.04em; color: #8a8a8a; }
+.term-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 210px;
+}
+.term-line { font-size: 13px; line-height: 1.5; color: #e6e6e6; white-space: nowrap; }
+.term-prompt { color: var(--backgorund-colors--brand-color); margin-right: 8px; }
+.term-ok { color: var(--backgorund-colors--brand-color); margin-right: 8px; }
+.term-dim { color: #6f6f6f; }
+.term-done { color: #ffffff; }
+.term-check { color: var(--backgorund-colors--brand-color); margin-right: 8px; }
+.term-cursor {
+  display: inline-block;
+  color: var(--backgorund-colors--brand-color);
+  margin-left: 4px;
+  animation: term-blink 1s steps(1) infinite;
+}
+@keyframes term-blink { 50% { opacity: 0; } }
+
+/* ============================================================
+   Blueprint — self-drawing agent schematic (home page)
+   Dark section; wires draw in cream, status dots and the feedback
+   loop pop in lime. All text inside the SVG is mono.
+   ============================================================ */
+.blueprint { background: #0d0d0d; }
+
+.blueprint-top-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.bp-svg-wrap { width: 100%; }
+.bp-svg { width: 100%; height: auto; display: block; }
+
+/* The schematic gets unreadably small below ~768px; let it keep a
+   readable width and scroll sideways instead. */
+@media (max-width: 767px) {
+  .bp-svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .bp-svg { min-width: 740px; }
+}
+
+.bp-svg text { font-family: var(--font-mono); }
+
+.bp-box  { stroke: rgba(255, 254, 245, 0.85); }
+.bp-wire { stroke: rgba(255, 254, 245, 0.45); }
+.bp-draw { fill: none; stroke-width: 1.5; }
+.bp-dashed {
+  stroke: rgba(255, 254, 245, 0.28);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 6;
+  fill: none;
+}
+.bp-lime-wire {
+  stroke: var(--backgorund-colors--brand-color);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.bp-label { fill: #fffef5; font-size: 13.5px; font-weight: 600; letter-spacing: 0.14em; }
+.bp-sub   { fill: #8d8d85; font-size: 11.5px; letter-spacing: 0.1em; }
+.bp-anno  { fill: #76766e; font-size: 12.5px; }
+.bp-dot {
+  fill: var(--backgorund-colors--brand-color);
+  filter: drop-shadow(0 0 5px rgba(205, 255, 0, 0.7));
+}
+.bp-stamp {
+  fill: var(--backgorund-colors--brand-color);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+/* ---- Subpage sections under photo heroes ---- */
+/* .page-vertical-padding only pads horizontally (template quirk), so these
+   sections had zero top padding and their captions hugged the hero image. */
+.services-detail,
+.about-story {
+  padding-top: clamp(64px, 9vw, 130px);
+  padding-bottom: clamp(40px, 6vw, 90px);
+}
+
+/* ---- Category / date chips (work + awards) ---- */
+/* The template used red text on a 10% red tint; with lime that combination is
+   illegible (lime text on near-white). Identity rule: lime is a FILL on light
+   surfaces — so chips become solid lime with ink text, mono and tracked. */
+.work-page-card-category-block,
+.more-work-card-category-block,
+.awards-card-date-block {
+  background-color: var(--backgorund-colors--brand-color);
+  color: var(--text-colors--text-color-02);
+}
+.work-page-card-category-block .paragraph-p4,
+.more-work-card-category-block .paragraph-p4,
+.awards-card-date-block .paragraph-p4 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Work page: more air between cards so a card's title row reads as belonging
+   to the image ABOVE it, not the next card's image below. */
+.work-page-collection-list { grid-row-gap: var(--_spacing---spacing--spacing-13xl); }
+
+/* Keep the details row tidy when it wraps on narrow screens */
+.work-page-card-details-block { row-gap: 14px; }
+
+/* ---- Command-prompt section eyebrows ---- */
+/* Prefix every caption label with a terminal chevron. Uses currentColor so it
+   stays readable on both the cream and the dark sections. */
+.caption .paragraph-p2::before {
+  content: "\276F";   /* ❯ */
+  margin-right: 7px;
+  opacity: 0.45;
+  font-weight: 600;
+}

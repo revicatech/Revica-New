@@ -4,9 +4,19 @@ import { useRef } from "react";
 import { SplitLetters, NavLink, FooterNavLink, ButtonWithIcon } from "@/components/primitives";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { animateCaptions, animateSectionTitles, animateTopBlock, animateButtonIcons, animateSpinners } from "@/lib/sectionAnimations";
+import type { BlogPost } from "@/lib/types";
 
-export default function HomeBlog() {
+function formatDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  } catch {
+    return iso;
+  }
+}
+
+export default function HomeBlog({ articles = [] }: { articles?: BlogPost[] }) {
   const rootRef = useRef<HTMLElement>(null);
+  const items = articles.slice(0, 3);
 
   useGSAP(() => {
     const root = rootRef.current;
@@ -73,84 +83,33 @@ export default function HomeBlog() {
                                     <div className="blog-cards-block">
                                         <div className="blog-collection-list-wrapper w-dyn-list">
                                             <div role="list" className="blog-collection-list w-dyn-items">
-                                                <div role="listitem" className="blog-collection-item w-dyn-item"><a
-                                                        aria-label="Visit blog page for more blogs"
-                                                        href="#"
+                                                {items.map((article) => (
+                                                <div key={article._id} role="listitem" className="blog-collection-item w-dyn-item"><a
+                                                        aria-label={`Read: ${article.title}`}
+                                                        href={`/blog/${article.slug}`}
                                                         className="blog-card w-inline-block"
                                                         style={{opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}>
                                                         <div className="blog-card-image-block"><img
-                                                                src="assets/images/blog-img-01.webp"
+                                                                src={article.image}
                                                                 loading="lazy"
-                                                                alt="Side profile of a man walking past blurred vibrant lights, creating a sense of motion. The image conveys urban energy and dynamism."
+                                                                alt={article.alt || article.title}
                                                                 className="blog-card-image"
                                                                 style={{transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}
                                                                 width="424" height="280" /></div>
                                                         <div className="blog-card-bottom-block">
                                                             <div className="blog-card-info-block"
                                                                 style={{color: 'rgb(103, 103, 103)'}}>
-                                                                <div className="paragraph-p3">Technology</div>
+                                                                <div className="paragraph-p3">{article.category}</div>
                                                                 <div className="blog-card-devider-block"
                                                                     style={{backgroundColor: 'rgb(103, 103, 103)'}}></div>
-                                                                <div className="paragraph-p3">January 2, 2025</div>
+                                                                <div className="paragraph-p3">{formatDate(article.date)}</div>
                                                             </div>
                                                             <div className="blog-card-title-block">
-                                                                <h3 className="heading-style-h6">How AI Is Reshaping Web
-                                                                    Development in 2025</h3>
+                                                                <h3 className="heading-style-h6">{article.title}</h3>
                                                             </div>
                                                         </div>
                                                     </a></div>
-                                                <div role="listitem" className="blog-collection-item w-dyn-item"><a
-                                                        aria-label="Visit blog page for more blogs"
-                                                        href="#"
-                                                        className="blog-card w-inline-block"
-                                                        style={{opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}>
-                                                        <div className="blog-card-image-block"><img
-                                                                src="assets/images/blog-img-02.webp"
-                                                                loading="lazy"
-                                                                alt="Red pizza box mockup on top of a white box, featuring bold text: &quot;Pizza Box Mockup&quot; with a squiggly line above, conveying modern design."
-                                                                className="blog-card-image"
-                                                                style={{transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}
-                                                                width="424" height="280" /></div>
-                                                        <div className="blog-card-bottom-block">
-                                                            <div className="blog-card-info-block"
-                                                                style={{color: 'rgb(103, 103, 103)'}}>
-                                                                <div className="paragraph-p3">Development</div>
-                                                                <div className="blog-card-devider-block"
-                                                                    style={{backgroundColor: 'rgb(103, 103, 103)'}}></div>
-                                                                <div className="paragraph-p3">January 9, 2025</div>
-                                                            </div>
-                                                            <div className="blog-card-title-block">
-                                                                <h3 className="heading-style-h6">Building Mobile Apps the Iconic
-                                                                    Brand Stories</h3>
-                                                            </div>
-                                                        </div>
-                                                    </a></div>
-                                                <div role="listitem" className="blog-collection-item w-dyn-item"><a
-                                                        aria-label="Visit blog page for more blogs"
-                                                        href="#"
-                                                        className="blog-card w-inline-block"
-                                                        style={{opacity: 1, transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}>
-                                                        <div className="blog-card-image-block"><img
-                                                                src="assets/images/blog-img-03.webp"
-                                                                loading="lazy"
-                                                                alt="Blurred image of a person's face with an orange stripe obscuring the eyes. The tone is abstract and mysterious, suggesting anonymity and emotion."
-                                                                className="blog-card-image"
-                                                                style={{transform: 'translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)', transformStyle: 'preserve-3d'}}
-                                                                width="424" height="280" /></div>
-                                                        <div className="blog-card-bottom-block">
-                                                            <div className="blog-card-info-block"
-                                                                style={{color: 'rgb(103, 103, 103)'}}>
-                                                                <div className="paragraph-p3">AI &amp; Design</div>
-                                                                <div className="blog-card-devider-block"
-                                                                    style={{backgroundColor: 'rgb(103, 103, 103)'}}></div>
-                                                                <div className="paragraph-p3">January 7, 2025</div>
-                                                            </div>
-                                                            <div className="blog-card-title-block">
-                                                                <h3 className="heading-style-h6">UI/UX Principles That Drive
-                                                                    Engagement &amp; Retention</h3>
-                                                            </div>
-                                                        </div>
-                                                    </a></div>
+                                                ))}
                                             </div>
                                         </div>
                                     </div>

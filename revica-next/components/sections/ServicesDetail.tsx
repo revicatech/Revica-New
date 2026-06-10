@@ -4,80 +4,49 @@ import { useRef } from "react";
 import { SplitLetters, ButtonWithIcon } from "@/components/primitives";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { animateCaptions, animateSectionTitles, animateSpinners } from "@/lib/sectionAnimations";
+import type { Service } from "@/lib/types";
 
-const SERVICES = [
+// Static fallback: the page must show Revica's real services even when the
+// database is unreachable (queries fail soft and return []). CMS entries,
+// when present, take precedence.
+const FALLBACK_SERVICES = [
   {
+    _id: "fb-agents",
     number: "01",
-    name: "Brand & Identity",
-    nameItalic: "Identity",
-    namePlain: "Brand &",
+    title: "AI Agents",
     description:
-      "A brand is not a logo — it is the feeling a company leaves behind. We develop complete identity systems rooted in strategy: naming, mark-making, colour, typography, and the visual logic that holds everything together across every touchpoint.",
-    capabilities: [
-      "Logo & Mark Design",
-      "Brand Strategy",
-      "Visual Identity System",
-      "Typography & Colour",
-      "Brand Guidelines",
-      "Messaging & Voice",
-    ],
-    image: "/assets/images/service-img-01.webp",
+      "Productized agents that own a complete workflow — qualifying inbound leads, following up, routing handoffs to your team, and reporting every outcome. Not chatbots: systems with a job description.",
+    capabilities: ["Lead Qualification", "Automated Follow-up", "Smart Hand-off", "Outcome Reporting"],
   },
   {
+    _id: "fb-integration",
     number: "02",
-    name: "UI/UX Design",
-    nameItalic: "Design",
-    namePlain: "UI/UX",
+    title: "AI Integration & Automation",
     description:
-      "Great interfaces are invisible — they guide users without friction, delight without distraction, and convert without pressure. Our design process starts with deep user research and ends with pixel-precise handoff, with rigorous prototyping in between.",
-    capabilities: [
-      "UX Research",
-      "User Journey Mapping",
-      "Wireframing",
-      "Interactive Prototypes",
-      "Design Systems",
-      "Usability Testing",
-    ],
-    image: "/assets/images/service-img-02.webp",
+      "Intelligence wired into the stack you already run — retrieval over your documents, vision over your media, automation across your pipelines. Your tools, made smarter.",
+    capabilities: ["RAG Pipelines", "Vision & OCR", "Workflow Automation", "API Orchestration"],
   },
   {
+    _id: "fb-web",
     number: "03",
-    name: "Web Development",
-    nameItalic: "Development",
-    namePlain: "Web",
+    title: "Web Development",
     description:
-      "We build digital products that perform. Our engineering team works across the full stack — from architecting back-end APIs to crafting front-end experiences that load fast, animate smoothly, and scale confidently under production load.",
-    capabilities: [
-      "React / Next.js",
-      "Node.js & APIs",
-      "E-Commerce",
-      "CMS Integration",
-      "Performance Optimisation",
-      "Accessibility (WCAG)",
-    ],
-    image: "/assets/images/service-img-03.webp",
+      "Marketing sites and web platforms engineered like products: fast, measurable, and built to convert — held to the same standard we hold our own.",
+    capabilities: ["Next.js Platforms", "Marketing Sites", "Performance", "SEO Foundations"],
   },
   {
+    _id: "fb-design",
     number: "04",
-    name: "Content Creation",
-    nameItalic: "Creation",
-    namePlain: "Content",
+    title: "Product & UX Design",
     description:
-      "Content without strategy is noise. We produce purposeful material — written, visual, and video — that is audience-first and brand-coherent. From editorial calendars to campaign assets, every piece is built to earn attention and drive action.",
-    capabilities: [
-      "Copywriting & Editing",
-      "Art Direction",
-      "Photography & Video",
-      "Social Media Assets",
-      "SEO Content Strategy",
-      "Campaign Production",
-    ],
-    image: "/assets/images/service-img-04.webp",
+      "Interfaces with a high bar — type-forward, motion-aware, and ruthless about clarity. Design that makes the engineering legible.",
+    capabilities: ["UI/UX Design", "Design Systems", "Prototyping", "Motion Design"],
   },
 ];
 
-export default function ServicesDetail() {
+export default function ServicesDetail({ services = [] }: { services?: Service[] }) {
   const rootRef = useRef<HTMLElement>(null);
+  const rows = services.length ? services : FALLBACK_SERVICES;
 
   useGSAP(() => {
     const root = rootRef.current;
@@ -145,7 +114,7 @@ export default function ServicesDetail() {
             </div>
 
             <div className="sd-intro-title" style={{ flex: "1 1 500px", maxWidth: "700px" }}
-              aria-label="Four disciplines. One vision.">
+              aria-label="Four disciplines. One system.">
               <div className="gsap_split_line gsap_split_line1-mask" aria-hidden="true" style={maskStyle}>
                 <div className="gsap_split_line gsap_split_line1" aria-hidden="true" style={innerStyle}>
                   <h2 style={{ margin: 0 }}>Four disciplines.</h2>
@@ -153,7 +122,7 @@ export default function ServicesDetail() {
               </div>
               <div className="gsap_split_line gsap_split_line2-mask" aria-hidden="true" style={maskStyle}>
                 <div className="gsap_split_line gsap_split_line2" aria-hidden="true" style={innerStyle}>
-                  <h2 style={{ margin: 0 }}>One <span className="italic-text">vision.</span></h2>
+                  <h2 style={{ margin: 0 }}>One <span className="italic-text">system.</span></h2>
                 </div>
               </div>
             </div>
@@ -161,8 +130,8 @@ export default function ServicesDetail() {
 
           {/* ── Service rows ────────────────────────────── */}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            {SERVICES.map((svc) => (
-              <div key={svc.number} className="sd-row"
+            {rows.map((svc) => (
+              <div key={svc._id} className="sd-row"
                 style={{ paddingBottom: "4rem", marginBottom: "4rem" }}>
 
                 {/* Hairline */}
@@ -175,14 +144,14 @@ export default function ServicesDetail() {
                               flexWrap: "wrap" }}>
                   <span className="sd-row-number"
                     style={{ fontFamily: "var(--font-mono, monospace)", fontSize: "0.8rem",
-                              letterSpacing: "0.12em", color: "var(--brand-color, #c8ff00)",
+                              letterSpacing: "0.12em", color: "#070707",
                               flexShrink: 0, paddingTop: "0.3rem" }}>
                     {svc.number}
                   </span>
                   <h2 className="sd-row-heading italic-text"
                     style={{ margin: 0, lineHeight: 1.05,
                               fontSize: "clamp(2.8rem, 6vw, 5.5rem)", fontWeight: 400 }}>
-                    {svc.name}
+                    {svc.title}
                   </h2>
                 </div>
 
@@ -192,7 +161,7 @@ export default function ServicesDetail() {
                             gap: "4rem", alignItems: "start" }}>
                   <p className="paragraph-p1"
                     style={{ margin: 0, color: "rgba(13,13,13,0.72)", maxWidth: "52ch" }}>
-                    {svc.description}
+                    {svc.longDescription || svc.description}
                   </p>
 
                   <div>
@@ -202,7 +171,7 @@ export default function ServicesDetail() {
                     </div>
                     <div className="sd-tags"
                       style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                      {svc.capabilities.map((cap) => (
+                      {(svc.capabilities || []).map((cap) => (
                         <span key={cap} className="sd-tag"
                           style={{ display: "inline-block", padding: "0.35rem 0.85rem",
                                     border: "1px solid rgba(13,13,13,0.2)", borderRadius: "100px",

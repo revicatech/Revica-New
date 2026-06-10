@@ -2085,7 +2085,7 @@ textarea.w-input, textarea.w-select {
   --_spacing---spacing--spacing-m: 16px;
   --backgorund-colors--bg-color-02: #f7f6ee;
   --_spacing---paddings--padding-12xl: 80px;
-  --backgorund-colors--brand-color: #f42c15;
+  --backgorund-colors--brand-color: #CDFF00;
   --text-colors--text-color-white: white;
   --text-colors--text-color-03: #676767;
   --backgorund-colors--bg-color-03: #faf9f0;
@@ -3836,7 +3836,7 @@ figure {
 .awards-card-date-block {
   padding: var(--_spacing---paddings--padding-2xs) var(--_spacing---paddings--padding-2xl);
   color: var(--backgorund-colors--brand-color);
-  background-color: #f42c151a;
+  background-color: #CDFF001a;
   border-radius: 100px;
   justify-content: center;
   align-items: center;
@@ -4531,7 +4531,7 @@ figure {
 .work-page-card-category-block {
   padding: var(--_spacing---paddings--padding-3xs) var(--_spacing---paddings--padding-m);
   color: var(--backgorund-colors--brand-color);
-  background-color: #f42c151a;
+  background-color: #CDFF001a;
   border-radius: 100px;
   justify-content: center;
   align-items: center;
@@ -5220,7 +5220,7 @@ figure {
 .more-work-card-category-block {
   padding: var(--_spacing---paddings--padding-3xs) var(--_spacing---paddings--padding-m);
   color: var(--backgorund-colors--brand-color);
-  background-color: #f42c151a;
+  background-color: #CDFF001a;
   border-radius: 100px;
   justify-content: center;
   align-items: center;
@@ -5472,7 +5472,7 @@ figure {
     --backgorund-colors--bg-color-01: #fffef5;
     --text-colors--text-color-02: #070707;
     --backgorund-colors--bg-color-02: #f7f6ee;
-    --backgorund-colors--brand-color: #f42c15;
+    --backgorund-colors--brand-color: #CDFF00;
     --text-colors--text-color-white: white;
     --text-colors--text-color-03: #676767;
     --backgorund-colors--bg-color-03: #faf9f0;
@@ -6070,7 +6070,7 @@ figure {
     --backgorund-colors--bg-color-01: #fffef5;
     --text-colors--text-color-02: #070707;
     --backgorund-colors--bg-color-02: #f7f6ee;
-    --backgorund-colors--brand-color: #f42c15;
+    --backgorund-colors--brand-color: #CDFF00;
     --text-colors--text-color-white: white;
     --text-colors--text-color-03: #676767;
     --backgorund-colors--bg-color-03: #faf9f0;

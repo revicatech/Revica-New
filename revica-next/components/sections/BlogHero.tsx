@@ -95,7 +95,7 @@ export default function BlogHero() {
 
       {/* Content */}
       <div
-        className="container"
+        className="container page-vertical-padding"
         style={{
           position: "relative",
           zIndex: 2,

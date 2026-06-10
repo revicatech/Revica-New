@@ -65,18 +65,18 @@ export default function ServicesHero() {
       </div>
 
       {/* Content */}
-      <div className="container" style={{ position: "relative", zIndex: 2, paddingBottom: "6rem", paddingTop: "14rem" }}>
+      <div className="container page-vertical-padding" style={{ position: "relative", zIndex: 2, paddingBottom: "6rem", paddingTop: "14rem" }}>
         <div className="caption" style={{ marginBottom: "2rem", paddingTop: "3rem" }}>
-          <img loading="lazy" src="/assets/images/caption-icon.svg" alt="Caption Icon" className="caption-icon uf-spin" />
+          <img loading="lazy" src="/assets/images/caption-icon-lime.svg" alt="Caption Icon" className="caption-icon uf-spin" />
           <div className="paragraph-p2" style={{ color: "#fffef5" }}>What We Do</div>
         </div>
 
         <div className="services-hero-title"
-          aria-label="Crafting Digital Experiences"
+          aria-label="AI Agents and Digital Products"
           style={{ overflow: "hidden", marginBottom: "3rem" }}>
           <h1 style={{ margin: 0, color: "#fffef5" }}>
-            <SplitLetters text="Crafting Digital" />{" "}
-            <span className="italic-text"><SplitLetters text="Experiences" /></span>
+            <SplitLetters text="AI Agents &" />{" "}
+            <span className="italic-text"><SplitLetters text="Digital Products" /></span>
           </h1>
         </div>
 
@@ -85,9 +85,9 @@ export default function ServicesHero() {
                    flexWrap: "wrap", gap: "2rem" }}>
           <p className="paragraph-p1"
             style={{ maxWidth: "52ch", color: "rgba(255,254,245,0.8)", margin: 0 }}>
-            From brand identity to full-stack development — we offer end-to-end
-            digital services built for ambitious businesses that want to move fast
-            and look exceptional doing it.
+            From productized AI agents to the platforms they live in — we build
+            systems that qualify, convert, and report, end to end, inside the
+            tools you already run.
           </p>
           <a href="#services" className="button-primary w-inline-block">
             <div className="button-text-wrapper">

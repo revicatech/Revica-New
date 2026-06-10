@@ -56,8 +56,8 @@ export default function Footer() {
                         <div className="footer-content-wrapper">
                             <div className="footer-top-block">
                                 <div className="footer-content-block">
-                                    <div className="footer-description-block"><a href="#"
-                                            aria-current="page" className="footer-title-block w-inline-block w--current">
+                                    <div className="footer-description-block"><a href="/"
+                                            className="footer-title-block w-inline-block">
                                             <div className="heading-style-h5">Revica<span className="brand-color">.</span></div>
                                         </a>
                                         <div>Revica — Global Digital Solutions</div>
@@ -66,30 +66,26 @@ export default function Footer() {
                                         <div className="footer-address-title-block">
                                             <div className="heading-style-h6">Contact Us</div>
                                         </div>
-                                        <div className="footer-address-link-wrapper"><a href="tel:+447916621606" className="footer-address-link">London: +44 7916621606</a><div className="footer-address-link">Based Internationally | Remote-First</div></div>
+                                        <div className="footer-address-link-wrapper"><a href="/contact" className="footer-address-link">Start a project</a><div className="footer-address-link">Remote-first · Working worldwide</div></div>
                                     </div>
                                 </div>
                                 <div className="footer-nav-links-block">
                                     <div className="footer-nav-links-column">
                                         <div className="footer-nav-link-title">Main Page</div>
-                                        <div className="footer-nav-link-wrapper"><FooterNavLink href="#" label="Home" current /><FooterNavLink href="#" label="About" /><FooterNavLink href="#" label="Service" /><FooterNavLink href="#" label="Works" /><FooterNavLink href="#" label="Contact" /></div>
+                                        <div className="footer-nav-link-wrapper"><FooterNavLink href="/" label="Home" current /><FooterNavLink href="/about" label="About" /><FooterNavLink href="/services" label="Services" /><FooterNavLink href="/work" label="Works" /><FooterNavLink href="/contact" label="Contact" /></div>
                                     </div>
                                     <div className="footer-nav-links-column">
-                                        <div className="footer-nav-link-title">Single Page</div>
-                                        <div className="footer-nav-link-wrapper"><FooterNavLink href="#" label="Service Details" /><FooterNavLink href="#" label="Works Details" /><FooterNavLink href="#" label="Blog Details" /></div>
-                                    </div>
-                                    <div className="footer-nav-links-column">
-                                        <div className="footer-nav-link-title">Utility Page</div>
-                                        <div className="footer-nav-link-wrapper"><FooterNavLink href="https://unfold-276041.webflow.io/404" label="404" /><FooterNavLink href="#" label="Style Guide" /><FooterNavLink href="#" label="Licenses" /><FooterNavLink href="#" label="Changelog" /></div>
+                                        <div className="footer-nav-link-title">Explore</div>
+                                        <div className="footer-nav-link-wrapper"><FooterNavLink href="/work" label="Our Work" /><FooterNavLink href="/services" label="What We Do" /><FooterNavLink href="/blog" label="Blog" /></div>
                                     </div>
                                 </div>
                             </div>
                             <div className="footer-bottom-block">
-                                <div className="footer-social-link-block"><a href="https://www.instagram.com/grabuilibrary/"
-                                        target="_blank" className="footer-social-link">Instagram</a>
-                                    <div>-</div><a href="https://www.linkedin.com/company/whiteframecreative/"
-                                        target="_blank" className="footer-social-link">LinkedIn</a>
-                                    <div>-</div><a href="https://x.com/GrabuiLibrary" target="_blank"
+                                <div className="footer-social-link-block"><a href="#"
+                                        className="footer-social-link">Instagram</a>
+                                    <div>-</div><a href="#"
+                                        className="footer-social-link">LinkedIn</a>
+                                    <div>-</div><a href="#"
                                         className="footer-social-link">Twitter</a>
                                 </div>
                                 <div className="footer-brand-logo-block link-block" aria-label="Revica">
@@ -99,7 +95,7 @@ export default function Footer() {
     </div>
                                 <div id="w-node-_20d0eb7d-9bfd-c2c9-7589-5e6565a011db-65a0116c"
                                     className="footer-copyright-block">
-                                    <div>© 2025 Revica Ltd. All rights reserved.</div>
+                                    <div>© 2026 Revica. All rights reserved.</div>
                                 </div>
                             </div>
                         </div>
