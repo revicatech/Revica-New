@@ -10,6 +10,7 @@ export interface IProject extends Document {
   alt?: string;
   number?: string;
   featured: boolean;
+  visible: boolean;
   description?: string;
   order: number;
   client?: string;
@@ -32,6 +33,7 @@ const projectSchema = new Schema<IProject>(
     alt: { type: String, default: "" },
     number: { type: String, default: "" },
     featured: { type: Boolean, default: false },
+    visible: { type: Boolean, default: true },
     description: { type: String, default: "" },
     order: { type: Number, default: 0 },
     client: { type: String, default: "" },

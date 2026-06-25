@@ -24,7 +24,7 @@ async function safe<T>(label: string, fn: () => Promise<T>, fallback: T): Promis
 export async function getProjects(params: { featured?: boolean } = {}): Promise<Project[]> {
   return safe("getProjects", async () => {
     await connectDB();
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = { visible: { $ne: false } };
     if (params.featured !== undefined) filter.featured = params.featured;
     const docs = await ProjectModel.find(filter).sort({ order: 1, createdAt: -1 }).lean();
     return serialize<Project[]>(docs);
@@ -42,7 +42,7 @@ export async function getProject(slug: string): Promise<Project | null> {
 export async function getServices(): Promise<Service[]> {
   return safe("getServices", async () => {
     await connectDB();
-    const docs = await ServiceModel.find().sort({ order: 1, createdAt: 1 }).lean();
+    const docs = await ServiceModel.find({ visible: { $ne: false } }).sort({ order: 1, createdAt: 1 }).lean();
     return serialize<Service[]>(docs);
   }, []);
 }

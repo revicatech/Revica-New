@@ -14,6 +14,7 @@ export interface IService extends Document {
   image: string;
   alt?: string;
   order: number;
+  visible: boolean;
 }
 
 const serviceSchema = new Schema<IService>(
@@ -30,6 +31,7 @@ const serviceSchema = new Schema<IService>(
     image: { type: String, required: true },
     alt: { type: String, default: "" },
     order: { type: Number, default: 0 },
+    visible: { type: Boolean, default: true },
   },
   { timestamps: true }
 );

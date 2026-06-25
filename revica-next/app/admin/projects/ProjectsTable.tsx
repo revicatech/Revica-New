@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { deleteProject } from "../../../lib/api";
+import { deleteProject, updateProject } from "../../../lib/api";
 import type { Project } from "../../../lib/types";
 import ResourceTable, { type Column } from "../../../components/admin/ResourceTable";
 import Button from "../../../components/admin/ui/Button";
@@ -12,6 +12,7 @@ import { ACCENT } from "../../../components/admin/tokens";
 export default function ProjectsTable({ projects }: { projects: Project[] }) {
   const router = useRouter();
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [toggling, setToggling] = useState<string | null>(null);
 
   async function handleDelete(id: string, title: string) {
     if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
@@ -26,6 +27,18 @@ export default function ProjectsTable({ projects }: { projects: Project[] }) {
     }
   }
 
+  async function handleToggleVisible(r: Project) {
+    setToggling(r._id);
+    try {
+      await updateProject(r._id, { visible: !r.visible });
+      router.refresh();
+    } catch (err) {
+      alert((err as Error).message);
+    } finally {
+      setToggling(null);
+    }
+  }
+
   const columns: Column<Project>[] = [
     { header: "Title", key: "title", render: (r) => (
       <span style={{ fontWeight: 600 }}>{r.title}</span>
@@ -36,6 +49,26 @@ export default function ProjectsTable({ projects }: { projects: Project[] }) {
       <span style={{ color: r.featured ? ACCENT : "#aaa", fontWeight: 600 }}>
         {r.featured ? "Yes" : "No"}
       </span>
+    )},
+    { header: "Visible", key: "visible", width: "100px", render: (r) => (
+      <button
+        onClick={() => handleToggleVisible(r)}
+        disabled={toggling === r._id}
+        style={{
+          padding: "3px 10px",
+          borderRadius: "12px",
+          border: "none",
+          cursor: toggling === r._id ? "default" : "pointer",
+          fontWeight: 600,
+          fontSize: "12px",
+          background: r.visible !== false ? "#e6f4ea" : "#f5f5f5",
+          color: r.visible !== false ? "#1a7a36" : "#888",
+          opacity: toggling === r._id ? 0.5 : 1,
+          transition: "opacity 0.15s",
+        }}
+      >
+        {toggling === r._id ? "…" : r.visible !== false ? "Visible" : "Hidden"}
+      </button>
     )},
     { header: "Order", key: "order", width: "70px" },
     { header: "Actions", key: "actions", width: "140px", render: (r) => (

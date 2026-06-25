@@ -8,6 +8,7 @@ export type Project = {
   alt?: string;
   number?: string;
   featured: boolean;
+  visible: boolean;
   description?: string;
   order: number;
   // Detail page fields
@@ -35,6 +36,7 @@ export type Service = {
   image: string;
   alt?: string;
   order: number;
+  visible: boolean;
 };
 
 export type BlogPost = {
